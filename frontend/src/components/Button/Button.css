@@ -1,0 +1,32 @@
+.btn {
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-solid {
+  background: #f97316;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+}
+
+.btn-solid:hover {
+  background: #ea580c;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #111827;
+  border: 2px solid #111827;
+}
+
+.btn-outline:hover {
+  background: #111827;
+  color: #ffffff;
+  transform: translateY(-3px);
+}

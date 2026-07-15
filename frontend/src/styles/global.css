@@ -1,0 +1,65 @@
+@import "./variables.css";
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: "Poppins", sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+ul{
+    list-style:none;
+}
+
+button{
+    cursor:pointer;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#ff6b35;
+    color:white;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+}
+
+nav button{
+    padding:10px 22px;
+    border:none;
+    border-radius:6px;
+    background:white;
+    color:#ff6b35;
+    font-weight:bold;
+}
+
+main{
+    min-height:80vh;
+    padding:50px 8%;
+}
+
+footer{
+    background:#1f1f1f;
+    color:white;
+    text-align:center;
+    padding:20px;
+}

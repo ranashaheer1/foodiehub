@@ -1,0 +1,258 @@
+.floating-profile {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 500;
+}
+
+/* LOGIN BUTTON (logged out state) */
+.floating-login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+  transition: all 0.3s ease;
+}
+
+.floating-login-btn:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+}
+
+/* PROFILE ICON (logged in state) */
+.floating-icon-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f97316;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+  transition: all 0.3s ease;
+  padding: 0;
+  overflow: hidden;
+}
+
+.floating-icon-btn:hover {
+  transform: scale(1.08);
+}
+
+.floating-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* PANEL — opens below the icon since icon is now at the top */
+.profile-panel {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 300px;
+  max-width: calc(100vw - 48px);
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  animation: popDown 0.25s ease;
+}
+
+@keyframes popDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 18px;
+}
+
+.panel-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f97316;
+}
+
+.profile-panel-header h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.profile-panel-header p {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.profile-stats .stat-box {
+  flex: 1;
+  background: #fff8f3;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.profile-stats .stat-box h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #f97316;
+}
+
+.profile-stats .stat-box p {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.profile-settings h5 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.setting-item {
+  margin-bottom: 16px;
+}
+
+.setting-item label {
+  font-size: 12px;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.setting-view-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f9fafb;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.setting-view-row span {
+  font-size: 13px;
+  color: #111827;
+  font-weight: 500;
+}
+
+.setting-view-row button,
+.setting-edit-row button {
+  background: transparent;
+  border: none;
+  color: #f97316;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.setting-edit-row {
+  display: flex;
+  gap: 8px;
+}
+
+.setting-edit-row input {
+  flex: 1;
+  padding: 9px 10px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.setting-edit-row input:focus {
+  border-color: #f97316;
+}
+
+.change-password-link {
+  display: block;
+  font-size: 13px;
+  color: #111827;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.change-password-link:hover {
+  background: #fff8f3;
+  color: #f97316;
+}
+
+.logout-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #1f2937;
+}
+
+/* DEV TOGGLE */
+.dev-toggle-btn {
+  display: block;
+  margin-top: 10px;
+  background: #e5e7eb;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  cursor: pointer;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .floating-profile {
+    top: 16px;
+    left: 16px;
+  }
+
+  .profile-panel {
+    width: calc(100vw - 32px);
+  }
+}

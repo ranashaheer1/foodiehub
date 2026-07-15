@@ -1,0 +1,157 @@
+.special-offer {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  padding: 100px 60px;
+  overflow: hidden;
+}
+
+.offer-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* LEFT SIDE */
+.offer-left {
+  flex: 1;
+  min-width: 320px;
+}
+
+.offer-badge {
+  display: inline-block;
+  background: rgba(249, 115, 22, 0.15);
+  color: #f97316;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+}
+
+.offer-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.offer-title .highlight {
+  color: #f97316;
+}
+
+.offer-text {
+  font-size: 16px;
+  color: #9ca3af;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 35px;
+}
+
+.offer-text strong {
+  color: #ffffff;
+}
+
+/* TIMER */
+.offer-timer {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.timer-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: center;
+  min-width: 70px;
+}
+
+.timer-box h3 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.timer-box p {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* RIGHT SIDE */
+.offer-right {
+  flex: 1;
+  min-width: 280px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.offer-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #f97316 0%, transparent 70%);
+  opacity: 0.3;
+  border-radius: 50%;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.offer-image {
+  position: relative;
+  z-index: 1;
+  width: 380px;
+  max-width: 100%;
+  animation: floatImage 4s ease-in-out infinite;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes floatImage {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .special-offer {
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .offer-container {
+    flex-direction: column;
+  }
+
+  .offer-title {
+    font-size: 30px;
+  }
+
+  .offer-timer {
+    justify-content: center;
+  }
+
+  .offer-image {
+    width: 260px;
+  }
+}
