@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import "./ContactSection.css";
 import Button from "../Button/Button";
 
+const API_URL = "http://localhost:5000/api/contact";
+
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -9,14 +11,51 @@ const ContactSection = () => {
     message: "",
   });
 
+  const [status, setStatus] = useState({ loading: false, success: null, error: null });
+  const [showLoginModal, setShowLoginModal] = useState(false);
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form Submitted:", formData);
-    setFormData({ name: "", email: "", message: "" });
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      setShowLoginModal(true);
+      return;
+    }
+
+    setStatus({ loading: true, success: null, error: null });
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Server error");
+      }
+
+      setStatus({ loading: false, success: true, error: null });
+      setFormData({ name: "", email: "", message: "" });
+    } catch (err) {
+      console.error("Contact form error:", err);
+      setStatus({
+        loading: false,
+        success: false,
+        error: err.message || "Message send nahi ho saka. Dobara try karein.",
+      });
+    }
   };
 
   return (
@@ -106,10 +145,39 @@ const ContactSection = () => {
               ></textarea>
             </div>
 
-            <Button text="Send Message" type="submit" />
+            <Button
+              text={status.loading ? "Sending..." : "Send Message"}
+              type="submit"
+              disabled={status.loading}
+            />
+
+            {status.success && (
+              <p className="form-status form-success">
+                ✅ Message delivered successfully!
+              </p>
+            )}
+            {status.error && (
+              <p className="form-status form-error">❌ {status.error}</p>
+            )}
           </form>
         </div>
       </div>
+
+      {/* LOGIN REQUIRED MODAL */}
+      {showLoginModal && (
+        <div className="login-modal-overlay" onClick={() => setShowLoginModal(false)}>
+          <div className="login-modal" onClick={(e) => e.stopPropagation()}>
+            <h3>Login Required</h3>
+            <p>For sending message Login First!</p>
+            <div className="login-modal-actions">
+              <Button text="Login Karo" onClick={() => (window.location.href = "/login")} />
+              <button className="login-modal-close" onClick={() => setShowLoginModal(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

@@ -9,7 +9,7 @@ const AboutSection = () => {
         <div className="about-left">
           <div className="about-glow"></div>
           <img
-            src="/assets/about-restaurant.jpg"
+            src="/assets/about-restaurant.png"
             alt="Our Restaurant"
             className="about-image"
           />

@@ -26,8 +26,8 @@
 
 .about-glow {
   position: absolute;
-  width: 380px;
-  height: 380px;
+  width: 420px;
+  height: 420px;
   background: radial-gradient(circle, #fdba74 0%, transparent 70%);
   opacity: 0.4;
   border-radius: 50%;
@@ -38,7 +38,8 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 460px;
+  max-width: 620px;
+  height: 460px;
   border-radius: 20px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
   object-fit: cover;
@@ -186,5 +187,9 @@
 
   .experience-badge {
     right: 0;
+  }
+
+  .about-image {
+    height: 320px;
   }
 }

@@ -1,8 +1,53 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./SpecialOffer.css";
 import Button from "../Button/Button";
 
 const SpecialOffer = () => {
+  // Set the offer end date/time (adjust as needed)
+  const getTargetDate = () => {
+    const target = new Date();
+    target.setDate(target.getDate() + 2);
+    target.setHours(target.getHours() + 14);
+    target.setMinutes(target.getMinutes() + 36);
+    target.setSeconds(target.getSeconds() + 9);
+    return target;
+  };
+
+  const [targetDate] = useState(getTargetDate);
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    const calculateTimeLeft = () => {
+      const difference = targetDate.getTime() - new Date().getTime();
+
+      if (difference <= 0) {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        return;
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+        (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      setTimeLeft({ days, hours, minutes, seconds });
+    };
+
+    calculateTimeLeft();
+    const interval = setInterval(calculateTimeLeft, 1000);
+
+    return () => clearInterval(interval);
+  }, [targetDate]);
+
+  const formatNumber = (num) => String(num).padStart(2, "0");
+
   return (
     <section className="special-offer">
       <div className="offer-container">
@@ -23,19 +68,19 @@ const SpecialOffer = () => {
 
           <div className="offer-timer">
             <div className="timer-box">
-              <h3>02</h3>
+              <h3>{formatNumber(timeLeft.days)}</h3>
               <p>Days</p>
             </div>
             <div className="timer-box">
-              <h3>14</h3>
+              <h3>{formatNumber(timeLeft.hours)}</h3>
               <p>Hours</p>
             </div>
             <div className="timer-box">
-              <h3>36</h3>
+              <h3>{formatNumber(timeLeft.minutes)}</h3>
               <p>Mins</p>
             </div>
             <div className="timer-box">
-              <h3>09</h3>
+              <h3>{formatNumber(timeLeft.seconds)}</h3>
               <p>Secs</p>
             </div>
           </div>
@@ -47,7 +92,7 @@ const SpecialOffer = () => {
         <div className="offer-right">
           <div className="offer-glow"></div>
           <img
-            src="/assets/offer-food.png"
+            src="/assets/special-offer.png"
             alt="Special Offer"
             className="offer-image"
           />

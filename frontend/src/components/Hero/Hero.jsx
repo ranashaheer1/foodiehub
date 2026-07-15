@@ -51,7 +51,7 @@ const Hero = () => {
           <div className="hero-glow"></div>
 
           <img
-            src="/assets/hero-food.png"
+            src="/assets/hero-food.jpg"
             alt="Delicious Food"
             className="hero-image"
           />
