@@ -16,12 +16,17 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+
     setError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setLoading(true);
     setError("");
 
@@ -32,15 +37,37 @@ const Login = () => {
       });
 
       if (res.data.success) {
-        localStorage.setItem("token", res.data.token);
-        localStorage.setItem("user", JSON.stringify(res.data.user));
+        const user = res.data.user;
+        const token = res.data.token;
+
+        // Customer login data
+        localStorage.setItem("customerToken", token);
+        localStorage.setItem(
+          "customerUser",
+          JSON.stringify(user)
+        );
+
+        // Clear old conflicting keys
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
+        console.log(
+          "CUSTOMER TOKEN SAVED:",
+          localStorage.getItem("customerToken")
+        );
+
+        console.log(
+          "CUSTOMER USER SAVED:",
+          localStorage.getItem("customerUser")
+        );
 
         navigate("/");
-        window.location.reload();
       }
     } catch (err) {
       const message =
-        err.response?.data?.message || "Something went wrong. Please try again.";
+        err.response?.data?.message ||
+        "Something went wrong. Please try again.";
+
       setError(message);
     } finally {
       setLoading(false);
@@ -49,31 +76,52 @@ const Login = () => {
 
   return (
     <div className="auth-page">
-      {/* LEFT BRANDING */}
+
       <div className="auth-left">
+
         <div className="auth-overlay"></div>
+
         <div className="auth-brand">
+
           <h1>
             🍔 Foodie<span>Hub</span>
           </h1>
+
           <p>
-            Welcome back! Log in to order your favorite meals and track your
-            deliveries in real time.
+            Welcome back! Log in to order your favorite
+            meals and track your deliveries in real time.
           </p>
+
         </div>
+
       </div>
 
-      {/* RIGHT FORM */}
       <div className="auth-right">
-        <div className="auth-form-box">
-          <h2>Welcome Back</h2>
-          <p className="auth-subtitle">Login to continue to your account</p>
 
-          {error && <div className="auth-error">{error}</div>}
+        <div className="auth-form-box">
+
+          <h2>
+            Welcome Back
+          </h2>
+
+          <p className="auth-subtitle">
+            Login to continue to your account
+          </p>
+
+          {error && (
+            <div className="auth-error">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit}>
+
             <div className="form-group">
-              <label>Email Address</label>
+
+              <label>
+                Email Address
+              </label>
+
               <input
                 type="email"
                 name="email"
@@ -82,10 +130,15 @@ const Login = () => {
                 onChange={handleChange}
                 required
               />
+
             </div>
 
             <div className="form-group">
-              <label>Password</label>
+
+              <label>
+                Password
+              </label>
+
               <input
                 type="password"
                 name="password"
@@ -94,24 +147,55 @@ const Login = () => {
                 onChange={handleChange}
                 required
               />
+
             </div>
 
             <div className="auth-options">
+
               <label className="remember-me">
-                <input type="checkbox" />
+
+                <input
+                  type="checkbox"
+                />
+
                 Remember me
+
               </label>
-              <a href="#" className="forgot-link">Forgot Password?</a>
+
+              <a
+                href="#"
+                className="forgot-link"
+              >
+                Forgot Password?
+              </a>
+
             </div>
 
-            <Button text={loading ? "Logging in..." : "Login"} type="submit" />
+            <Button
+              text={
+                loading
+                  ? "Logging in..."
+                  : "Login"
+              }
+              type="submit"
+            />
+
           </form>
 
           <p className="auth-switch">
-            Don't have an account? <a href="/register">Register</a>
+
+            Don't have an account?
+
+            <a href="/register">
+              Register
+            </a>
+
           </p>
+
         </div>
+
       </div>
+
     </div>
   );
 };

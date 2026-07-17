@@ -4,13 +4,27 @@ const API = axios.create({
   baseURL: "http://localhost:5000/api",
 });
 
-// Automatically attach token to every request if it exists
-API.interceptors.request.use((req) => {
-  const token = localStorage.getItem("token");
-  if (token) {
-    req.headers.Authorization = `Bearer ${token}`;
+API.interceptors.request.use(
+  (config) => {
+    const adminToken =
+      localStorage.getItem("adminToken");
+
+    const customerToken =
+      localStorage.getItem("customerToken");
+
+    const token =
+      adminToken || customerToken;
+
+    if (token) {
+      config.headers.Authorization =
+        `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
   }
-  return req;
-});
+);
 
 export default API;

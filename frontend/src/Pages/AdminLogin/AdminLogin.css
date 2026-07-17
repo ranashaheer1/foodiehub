@@ -1,0 +1,122 @@
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background:
+    linear-gradient(rgba(20, 20, 20, 0.72), rgba(20, 20, 20, 0.72)),
+    url("/assets/hero-bg.jpg") center/cover no-repeat;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 45px 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.admin-login-logo {
+  font-size: 30px;
+  font-weight: 800;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.admin-login-logo span {
+  color: #e63946;
+}
+
+.admin-login-label {
+  color: #e63946;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.admin-login-card h1 {
+  margin: 0;
+  font-size: 30px;
+  color: #222;
+}
+
+.admin-login-subtitle {
+  color: #777;
+  margin: 10px 0 28px;
+}
+
+.admin-login-error {
+  background: #ffe5e5;
+  color: #d62828;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.admin-form-group {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.admin-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.admin-form-group input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.admin-form-group input:focus {
+  border-color: #e63946;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+}
+
+.admin-login-btn {
+  width: 100%;
+  border: none;
+  padding: 15px;
+  background: #e63946;
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-login-btn:hover {
+  background: #c92f3b;
+}
+
+.admin-login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.back-to-website {
+  margin-top: 22px;
+  border: none;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.back-to-website:hover {
+  color: #e63946;
+}
